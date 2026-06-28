@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Map Analysis - Gabes Beach</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        .map-container {
+            width: 100%;
+            height: 70vh;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--panel-border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        #leaflet-map {
+            width: 100%;
+            height: 100%;
+            background-color: #050810;
+        }
+        .controls-panel {
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--primary);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.1);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        .legend {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-size: 0.9rem;
+            margin-right: 15px;
+        }
+        .gradient-bar {
+            width: 100px;
+            height: 10px;
+            background: linear-gradient(to right, #00ff00, #ff0000);
+            border-radius: 5px;
+        }
+        .loader {
+            display: none;
+            border: 3px solid rgba(255,255,255,0.1);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-mesh"></div>
+    
+    <nav class="navbar">
+        <div class="nav-brand">Gabes Beach Analysis Project</div>
+        <div class="nav-links">
+            <a href="/" class="nav-link">Hardware Dashboard</a>
+            <a href="/full_map" class="nav-link active">Interactive Map Analysis</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>Full Map Environmental Analysis</h1>
+            <p>Interactive high-resolution stitched map with automated Phosphogypsum accumulation detection</p>
+        </header>
+
+        <div class="map-container" style="margin-bottom: 1rem;">
+            <div id="leaflet-map"></div>
+        </div>
+        
+        <div class="controls-panel">
+            <div class="legend">
+                <span>Clean (Green)</span>
+                <div class="gradient-bar"></div>
+                <span>Hazardous (Red)</span>
+            </div>
+            <button id="btn-analyze-map" class="action-btn primary" onclick="runFullAnalysis()">
+                <span class="icon">☣️</span> Analysis
+            </button>
+            <button id="btn-toggle-map" class="action-btn" onclick="toggleMapMode()" style="display: none; margin-left: 10px; background: rgba(0, 240, 255, 0.2); border: 1px solid var(--secondary); color: #fff;">
+                <span class="icon">🗺️</span> <span id="toggle-text">View Normal Map</span>
+            </button>
+            <div id="map-loader" class="loader"></div>
+        </div>
+        
+        <section class="panel results-panel" id="analysis-results" style="display: none;">
+            <h2>Analysis Report</h2>
+            <p id="report-text" style="color: var(--text-muted); line-height: 1.6;"></p>
+            <div id="patches-list-container" style="margin-top: 1.5rem; display: none; background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 8px;">
+                <h3 style="color: #fff; font-size: 1.1rem; margin-bottom: 0.8rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem;">Detected Hazard Zones (Sorted by Size)</h3>
+                <ul id="patches-list" style="list-style: none; padding: 0; margin: 0; color: #cbd5e1; line-height: 1.8;">
+                    <!-- Dynamically populated list items -->
+                </ul>
+            </div>
+        </section>
+        
+        <header style="margin-top: 4rem;">
+            <h2>Chimney Installation Surveillance</h2>
+            <p>AI-Powered Hazard Detection (Thermal Engine)</p>
+        </header>
+        
+        <section class="panel chimney-panel" style="margin-bottom: 2rem;">
+            <div class="split-view">
+                <div class="view-pane">
+                    <h3 class="pane-title">Camera Feed</h3>
+                    <div class="gallery" id="chimney-gallery">
+                        <!-- Chimney thumbnails loaded dynamically -->
+                    </div>
+                </div>
+                
+                <div class="view-pane" style="flex: 2;">
+                    <div class="img-container" id="chimney-preview-container">
+                        <span class="placeholder">Select a camera feed</span>
+                        <img id="chimney-preview" src="" alt="Chimney feed" style="display: none;">
+                    </div>
+                    
+                    <div style="display: flex; gap: 1rem; align-items: center; justify-content: center; margin-top: 1.5rem;">
+                        <button id="btn-analyze-chimney" class="action-btn primary" onclick="runChimneyAnalysis()" disabled style="max-width: 300px;">
+                            <span class="icon">🔍</span> Detect Leaks (Thermal)
+                        </button>
+                        <div id="chimney-loader" class="loader"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="map_script.js"></script>
+</body>
+</html>

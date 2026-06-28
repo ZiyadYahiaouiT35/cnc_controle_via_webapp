@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Phosphogypsum Analysis</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-mesh"></div>
+    
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+        <div class="nav-brand">Gabes Beach Analysis Project</div>
+        <div class="nav-links">
+            <a href="/" class="nav-link active">Hardware Dashboard</a>
+            <a href="/full_map" class="nav-link">Interactive Map Analysis</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>Hardware Control Dashboard <span class="badge">LIVE</span></h1>
+            <p>Live camera feeds and manual rover control interface</p>
+        </header>
+
+        <main class="dashboard analysis-dashboard">
+            <!-- Sidebar: Gallery & Controls -->
+            <section class="panel control-panel">
+                <h2>1. Select Sector</h2>
+                <div id="image-gallery" class="gallery">
+                    <p class="loading-text">Loading camera feeds...</p>
+                    <!-- Images populated by JS -->
+                </div>
+
+
+            </section>
+
+            <!-- Main View: Results -->
+            <section class="panel results-panel">
+                <h2>Visual Analysis</h2>
+                <div class="split-view">
+                    <div class="view-pane">
+                        <h3 class="pane-title">Original Camera Feed</h3>
+                        <div class="img-container">
+                            <img id="img-original" src="" alt="Original" style="display: none;">
+                            <div class="placeholder" id="ph-original">Select a sector</div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Hardware Control Panel -->
+            <section class="panel control-panel">
+                <h2>Manual Control (Live)</h2>
+                <div class="d-pad">
+                    <button id="btn-up" class="pad-btn up" onclick="move('up')">▲<br>-Y</button>
+                    <button id="btn-left" class="pad-btn left" onclick="move('left')">+X<br>◀</button>
+                    <div class="pad-btn center" style="visibility: hidden;"></div>
+                    <button id="btn-right" class="pad-btn right" onclick="move('right')">▶<br>-X</button>
+                    <button id="btn-down" class="pad-btn down" onclick="move('down')">▼<br>+Y</button>
+                </div>
+                <div class="status-display">
+                    <p>Tracked Position:</p>
+                    <div class="coordinates">
+                        <span>X: <strong id="pos-x">0.0</strong> mm</span>
+                        <span>Y: <strong id="pos-y">0.0</strong> mm</span>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 15px; display: flex; gap: 10px;">
+                    <button id="btn-scan" class="action-btn primary" onclick="startAutoScan()" style="font-size: 0.9rem; padding: 0.8rem;">
+                        ▶ Start Auto Scan
+                    </button>
+                    <button id="btn-stop" class="action-btn" onclick="stopAutoScan()" style="font-size: 0.9rem; padding: 0.8rem; background: rgba(255,0,85,0.2); color: #ff0055; border: 1px solid #ff0055;" disabled>
+                        ■ Stop
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
